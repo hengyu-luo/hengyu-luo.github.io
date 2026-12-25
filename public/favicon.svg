@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    g { fill: #1c2321 } .dots { fill: #1d6b55 }
+    @media (prefers-color-scheme: dark) { g { fill: #d8dedb } .dots { fill: #7cc4a8 } }
+  </style>
+  <g><path d="M8 4h4v7h8V4h4v18h-4v-7.5h-8V22H8z"/></g>
+  <g class="dots"><circle cx="9.5" cy="28" r="1.8"/><circle cx="16" cy="28" r="1.8"/><circle cx="22.5" cy="28" r="1.8"/></g>
+</svg>

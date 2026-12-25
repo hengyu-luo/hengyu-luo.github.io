@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, t } from '../lib/i18n';
+---
+
+<Base lang="en" title="404" path="404/" otherPath="" translated={false}>
+  <h1>{t.en.notFound}</h1>
+  <p><a href={href('en')}>{t.en.goHome}</a></p>
+  <p lang="zh-CN">{t.zh.notFound}<a href={href('zh')}>{t.zh.goHome}</a></p>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PublicationList from '../../components/PublicationList.astro';
+import { publications } from '../../data/publications';
+import { langPaths, t } from '../../lib/i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const s = t[lang];
+const years = [...new Set(publications.map((item) => item.year))];
+---
+
+<Base lang={lang} title={s.publications} path="publications/">
+  <h1>{s.publications}</h1>
+  {
+    years.map((year) => (
+      <section>
+        <h2>{year}</h2>
+        <PublicationList items={publications.filter((item) => item.year === year)} />
+      </section>
+    ))
+  }
+</Base>

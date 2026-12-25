@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.claude/
+# These stay on this computer: the CV and the example posts.
+/cv/
+/src/content/blog/sample-*/

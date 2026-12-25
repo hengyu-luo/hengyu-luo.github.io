@@ -1,0 +1,38 @@
+---
+// The photo set into the opening paragraph. Hovering or tapping it says where and when it was taken.
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.webp';
+import Icon from './Icon.astro';
+
+interface Props {
+  alt: string;
+  place: string;
+  date: string;
+}
+const { alt, place, date } = Astro.props;
+---
+
+<button type="button" class="portrait" aria-expanded="false" aria-describedby="portrait-note">
+  <Image src={portrait} alt={alt} width={225} densities={[1, 2, 3]} loading="eager" />
+  <span class="bubble" id="portrait-note">
+    <span><Icon name="pin" />{place}</span>
+    <span><Icon name="clock" />{date}</span>
+  </span>
+</button>
+
+<script>
+  const portrait = document.querySelector('.portrait')!;
+  const show = (open: boolean) => portrait.setAttribute('aria-expanded', String(open));
+
+  // With a mouse, hovering is enough (see the CSS); this covers touch and the keyboard.
+  portrait.addEventListener('click', () => show(portrait.getAttribute('aria-expanded') !== 'true'));
+  portrait.addEventListener('pointerleave', (event) => {
+    if ((event as PointerEvent).pointerType === 'mouse') show(false);
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!portrait.contains(event.target as Node)) show(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') show(false);
+  });
+</script>

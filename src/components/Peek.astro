@@ -1,0 +1,16 @@
+---
+import { t, type Lang } from '../lib/i18n';
+import type { Photo } from '../lib/galleries';
+
+interface Props {
+  lang: Lang;
+  galleries?: Record<string, Photo[]>;
+}
+const { lang, galleries = {} } = Astro.props;
+const data = JSON.stringify({ galleries, labels: t[lang].peek, lang }).replaceAll('<', '\\u003c');
+---
+
+<script type="application/json" id="peek-data" is:inline set:html={data} />
+<script>
+  import '../scripts/peek';
+</script>

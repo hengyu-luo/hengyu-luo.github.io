@@ -1,0 +1,27 @@
+---
+import { me, type Publication } from '../data/publications';
+
+interface Props {
+  items: Publication[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="publications" lang="en">
+  {
+    items.map((item) => (
+      <li>
+        <a class="title" href={item.url}>{item.title}</a>
+        <p class="authors">
+          {item.authors.map((author, i) => (
+            <>{i > 0 && ', '}{author === me ? <strong>{author}</strong> : author}</>
+          ))}
+        </p>
+        <p class="venue">
+          <a class="proceedings" href={item.url}>{item.venue} {item.year}</a>
+          {item.links?.map((link) => <a href={link.url}>{link.label}</a>)}
+        </p>
+      </li>
+    ))
+  }
+</ul>

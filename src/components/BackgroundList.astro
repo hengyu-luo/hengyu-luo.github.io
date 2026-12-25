@@ -1,0 +1,28 @@
+---
+import type { Entry } from '../data/background';
+import { formatMonths, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  items: Entry[];
+}
+const { lang, items } = Astro.props;
+---
+
+<ul class="background">
+  {
+    items.map((item) => (
+      <li>
+        {item.logo.color ? (
+          <span class="logo stencil" style={`--logo: url("${item.logo.image.src}"); background: ${item.logo.color}`} />
+        ) : (
+          <img class="logo" src={item.logo.image.src} alt="" />
+        )}
+        <p class="role">{item.role[lang]}</p>
+        <p class="dates">{formatMonths(item.start, item.end, lang)}</p>
+        <p class="place">{item.place[lang]}</p>
+        {item.note && <p class="note">{item.note[lang]}</p>}
+      </li>
+    ))
+  }
+</ul>

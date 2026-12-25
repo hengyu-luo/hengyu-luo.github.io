@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { langPaths, t } from '../../../lib/i18n';
+import { listPosts } from '../../../lib/posts';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const s = t[lang];
+---
+
+<Base lang={lang} title={s.blog} path="blog/">
+  <h1>{s.blog}</h1>
+  <PostList lang={lang} posts={await listPosts(lang)} />
+</Base>

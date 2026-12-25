@@ -1,0 +1,16 @@
+---
+// Shown while public/cv.pdf does not exist; the menu links to the PDF once it does.
+import Base from '../../layouts/Base.astro';
+import { links } from '../../data/links';
+import { langPaths, t } from '../../lib/i18n';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const s = t[lang];
+const linkedin = links.find((link) => link.icon === 'linkedin')!;
+---
+
+<Base lang={lang} path="cv/" title={s.cv}>
+  <h1>{s.cv}</h1>
+  <p class="quiet">{s.cvSoon} <a href={linkedin.url}>{linkedin.label}</a>{lang === 'zh' ? '。' : '.'}</p>
+</Base>
