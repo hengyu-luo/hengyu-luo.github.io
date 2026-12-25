@@ -82,8 +82,8 @@ export const experience: Entry[] = [
     start: '2023-01',
     end: '2023-08',
     note: {
-      en: 'Wrote my master’s thesis on classifying customer conversations with small language models, supervised by Peng Liu (then Senior Data Scientist at Ingka Group) and Prof. Joakim Nivre (Uppsala University). Later built a customer support chatbot.',
-      zh: '硕士论文研究怎样用小语言模型给客服对话分类，由 Peng Liu（时任英格卡集团高级数据科学家）和 Joakim Nivre 教授（乌普萨拉大学）指导。之后做了一个客服聊天机器人。',
+      en: 'Wrote my master’s thesis on classifying customer conversations with small language models, supervised by Dr. Peng Liu (then Senior Data Scientist at Ingka Group) and Prof. Joakim Nivre (Uppsala University). Later built a customer support chatbot.',
+      zh: '硕士论文研究怎样用小语言模型给客服对话分类，由 Peng Liu 博士（时任英格卡集团高级数据科学家）和 Joakim Nivre 教授（乌普萨拉大学）指导。之后做了一个客服聊天机器人。',
     },
   },
 ];
